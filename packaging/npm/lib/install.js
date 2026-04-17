@@ -29,7 +29,7 @@ if (!matrix[platform] || !matrix[platform][arch]) {
 const triple = matrix[platform][arch];
 const tarballName = `buildcleaner_${version}_${triple}.tar.gz`;
 const explicitUrl = process.env.BUILDCLEANER_TARBALL_URL;
-const baseUrl = process.env.BUILDCLEANER_RELEASE_BASE_URL || `https://github.com/<owner>/<repo>/releases/download/v${version}`;
+const baseUrl = process.env.BUILDCLEANER_RELEASE_BASE_URL || `https://github.com/zm2529/BuildCleaner/releases/download/v${version}`;
 const tarballUrl = explicitUrl || `${baseUrl}/${tarballName}`;
 
 fs.mkdirSync(vendorDir, { recursive: true });

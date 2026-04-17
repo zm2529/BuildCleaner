@@ -46,8 +46,8 @@ def main() -> int:
         raise SystemExit(f'formula asset not found: {formula_asset}')
 
     formula = FORMULA_TEMPLATE.read_text()
-    formula = formula.replace('https://github.com/<owner>/<repo>', f'https://github.com/{args.repo}')
-    formula = formula.replace('https://github.com/<owner>/<repo>/releases/download/v0.1.0/buildcleaner_0.1.0_darwin_arm64.tar.gz', f'https://github.com/{args.repo}/releases/download/v{args.version}/{formula_asset}')
+    formula = formula.replace('https://github.com/zm2529/BuildCleaner', f'https://github.com/{args.repo}')
+    formula = formula.replace('https://github.com/zm2529/BuildCleaner/releases/download/v0.1.0/buildcleaner_0.1.0_darwin_arm64.tar.gz', f'https://github.com/{args.repo}/releases/download/v{args.version}/{formula_asset}')
     formula = formula.replace('REPLACE_WITH_SHA256', sha_map[formula_asset])
     formula_path = dist_dir / 'buildcleaner.rb'
     formula_path.write_text(formula)
