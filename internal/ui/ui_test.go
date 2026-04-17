@@ -11,10 +11,10 @@ import (
 	"testing"
 	"time"
 
-	"github.com/zm/codeclean/internal/cleaners"
-	"github.com/zm/codeclean/internal/config"
-	"github.com/zm/codeclean/internal/planner"
-	"github.com/zm/codeclean/internal/project"
+	"github.com/zm/buildcleaner/internal/cleaners"
+	"github.com/zm/buildcleaner/internal/config"
+	"github.com/zm/buildcleaner/internal/planner"
+	"github.com/zm/buildcleaner/internal/project"
 )
 
 func TestSelectorSelectUsesTUIRenderingAndKeys(t *testing.T) {

@@ -1,8 +1,8 @@
-# CodeClean Implementation Plan
+# BuildCleaner Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Build the v1 CodeClean Go CLI described in `docs/superpowers/specs/2026-04-15-codeclean-design.md`, including config persistence, repository discovery, cleanup planning, interactive selection, execution, and reporting.
+**Goal:** Build the v1 BuildCleaner Go CLI described in `docs/superpowers/specs/2026-04-15-buildcleaner-design.md`, including config persistence, repository discovery, cleanup planning, interactive selection, execution, and reporting.
 
 **Architecture:** Implement a standard-library-first Go CLI with small internal packages for config, project identity, discovery, cleaners, planner, executor, UI, and report generation. Keep scan/planning/execution UI-agnostic so command handlers can reuse them across `scan`, default cleanup, `config`, and `doctor`.
 
@@ -39,11 +39,11 @@
 
 ### Task 6: CLI commands and interactive flow
 - [ ] Add integration-style tests for `scan`, config printing, and doctor readiness helpers where practical
-- [ ] Implement `internal/ui` and `cmd/codeclean`
+- [ ] Implement `internal/ui` and `cmd/buildcleaner`
 - [ ] Run package tests and build the binary
 
 ### Task 7: Full verification
 - [ ] Run `go test ./...`
-- [ ] Run `go build ./cmd/codeclean`
-- [ ] Smoke test `go run ./cmd/codeclean scan ./testdata/repos`
+- [ ] Run `go build ./cmd/buildcleaner`
+- [ ] Smoke test `go run ./cmd/buildcleaner scan ./testdata/repos`
 - [ ] Summarize remaining risks and gaps against the spec

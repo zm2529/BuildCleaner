@@ -1,11 +1,11 @@
-# CodeClean Design
+# BuildCleaner Design
 
 Date: 2026-04-15
 Status: Draft approved in chat, written for review
 
 ## Summary
 
-CodeClean is an interactive CLI tool for macOS and Linux that helps developers reclaim local storage by identifying code repositories and deleting reproducible build artifacts. The tool supports scanning explicit directories or, when no directory is provided, recursively scanning the user's home directory. It persists user cleanup policy in `~/.codeclean/`, lets the user choose projects interactively, previews what will be deleted, then deletes only after explicit confirmation.
+BuildCleaner is an interactive CLI tool for macOS and Linux that helps developers reclaim local storage by identifying code repositories and deleting reproducible build artifacts. The tool supports scanning explicit directories or, when no directory is provided, recursively scanning the user's home directory. It persists user cleanup policy in `~/.buildcleaner/`, lets the user choose projects interactively, previews what will be deleted, then deletes only after explicit confirmation.
 
 The first release is intentionally narrow:
 
@@ -19,7 +19,7 @@ The first release is intentionally narrow:
 - Free developer device storage by removing reproducible build outputs
 - Support scanning either user-provided directories or the user's home directory
 - Show detected repositories before cleanup
-- Persist user policy in `~/.codeclean/`
+- Persist user policy in `~/.buildcleaner/`
 - Let users select projects interactively with a first-row select-all control
 - Support two explicit policy modes with clear language:
   - `default_clean`: all detected repositories are included by default, list entries are skipped by default
@@ -44,15 +44,15 @@ The first release is intentionally narrow:
 
 Recommended commands:
 
-- `codeclean [paths...]`
+- `buildcleaner [paths...]`
   - Default entrypoint
   - If paths are provided, scan only under those paths
   - If no paths are provided, recursively scan the user's home directory
-- `codeclean scan [paths...]`
+- `buildcleaner scan [paths...]`
   - Scan and report detected repositories and estimated reclaimable space without cleanup
-- `codeclean config`
+- `buildcleaner config`
   - View and manage current persisted configuration
-- `codeclean doctor`
+- `buildcleaner doctor`
   - Validate configuration, path access, and common cleanup-rule readiness
 
 ### Main cleanup flow
@@ -66,7 +66,7 @@ Recommended commands:
    - Switch between `default_clean` and `default_skip`
    - Edit the persisted list associated with the active mode
    - Inspect a selected project's cleanup detail preview
-5. Persist mode and list to `~/.codeclean/config.json`
+5. Persist mode and list to `~/.buildcleaner/config.json`
 6. Show final preview of deletion targets and estimated reclaimed space
 7. Ask for explicit confirmation
 8. Execute cleanup with overall and per-project progress
@@ -85,10 +85,10 @@ The design separates repository discovery, cleanup planning, execution, and UI.
 
 ### Modules
 
-- `cmd/codeclean`
+- `cmd/buildcleaner`
   - CLI entrypoint and command wiring
 - `internal/config`
-  - Configuration read/write and defaults for `~/.codeclean/`
+  - Configuration read/write and defaults for `~/.buildcleaner/`
 - `internal/discovery`
   - Directory traversal, repository-root detection, and tech-stack detection
 - `internal/project`
@@ -120,11 +120,11 @@ This split keeps risky behavior centralized in the executor and makes detectors 
 
 The config directory is user-scoped:
 
-- `~/.codeclean/`
+- `~/.buildcleaner/`
 
 ### Initial config file
 
-- `~/.codeclean/config.json`
+- `~/.buildcleaner/config.json`
 
 ### Example config
 
@@ -547,7 +547,7 @@ Use these to verify:
 
 ### Integration tests
 
-- `codeclean scan`
+- `buildcleaner scan`
 - non-UI core flow for selection and planning
 - preview generation
 - executor behavior against temporary directories
@@ -574,8 +574,8 @@ npm should be a thin distribution wrapper around the native binary rather than a
 
 Expected npm user experience:
 
-- `npm install -g codeclean`
-- `codeclean`
+- `npm install -g buildcleaner`
+- `buildcleaner`
 
 This implies a small npm wrapper package that installs or downloads the correct prebuilt binary for the current platform.
 
@@ -605,7 +605,7 @@ This implies a small npm wrapper package that installs or downloads the correct 
 
 ## Recommended Product Positioning
 
-CodeClean should be positioned as:
+BuildCleaner should be positioned as:
 
 > An interactive CLI for developers that reclaims disk space by detecting code repositories and safely deleting reproducible build artifacts, with explicit preview and confirmation before cleanup.
 
@@ -613,10 +613,10 @@ This keeps the product focused. It is not a general-purpose system cleaner.
 
 ## Open Decisions Resolved During Design
 
-- Config is user-scoped at `~/.codeclean/`
+- Config is user-scoped at `~/.buildcleaner/`
 - v1 targets macOS and Linux
 - Interaction is terminal-first and interactive
-- Default command is `codeclean [paths...]`
+- Default command is `buildcleaner [paths...]`
 - If no paths are provided, scan from `~`
 - Repository recognition uses explicit repository roots only
 - User policy uses explicit names `default_clean` and `default_skip`

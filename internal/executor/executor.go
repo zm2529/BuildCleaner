@@ -7,7 +7,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/zm/codeclean/internal/planner"
+	"github.com/zm/buildcleaner/internal/planner"
 )
 
 type FailureClass string

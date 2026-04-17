@@ -8,13 +8,13 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/zm/codeclean/internal/config"
-	"github.com/zm/codeclean/internal/discovery"
-	"github.com/zm/codeclean/internal/executor"
-	"github.com/zm/codeclean/internal/planner"
-	"github.com/zm/codeclean/internal/project"
-	"github.com/zm/codeclean/internal/report"
-	"github.com/zm/codeclean/internal/ui"
+	"github.com/zm/buildcleaner/internal/config"
+	"github.com/zm/buildcleaner/internal/discovery"
+	"github.com/zm/buildcleaner/internal/executor"
+	"github.com/zm/buildcleaner/internal/planner"
+	"github.com/zm/buildcleaner/internal/project"
+	"github.com/zm/buildcleaner/internal/report"
+	"github.com/zm/buildcleaner/internal/ui"
 )
 
 var forceTUI bool

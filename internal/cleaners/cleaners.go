@@ -6,7 +6,7 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/zm/codeclean/internal/project"
+	"github.com/zm/buildcleaner/internal/project"
 )
 
 type Candidate struct {

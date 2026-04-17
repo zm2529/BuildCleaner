@@ -39,7 +39,7 @@ func TestRunDoctorReportsConfigPath(t *testing.T) {
 	if err := run([]string{"doctor"}, strings.NewReader(""), &out); err != nil {
 		t.Fatalf("run(doctor) error = %v", err)
 	}
-	if !strings.Contains(out.String(), ".codeclean/config.json") {
+	if !strings.Contains(out.String(), ".buildcleaner/config.json") {
 		t.Fatalf("doctor output = %q, want config path", out.String())
 	}
 }
@@ -60,7 +60,7 @@ func TestRunConfigRejectsInvalidMode(t *testing.T) {
 func TestRunConfigPersistsModeAndPrintsListEntries(t *testing.T) {
 	home := t.TempDir()
 	t.Setenv("HOME", home)
-	cfgDir := filepath.Join(home, ".codeclean")
+	cfgDir := filepath.Join(home, ".buildcleaner")
 	if err := os.MkdirAll(cfgDir, 0o755); err != nil {
 		t.Fatalf("MkdirAll(cfgDir) error = %v", err)
 	}

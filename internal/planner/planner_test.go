@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/zm/codeclean/internal/project"
+	"github.com/zm/buildcleaner/internal/project"
 )
 
 func TestBuildProjectPlanIncludesLocalAndAssociatedExternalArtifacts(t *testing.T) {

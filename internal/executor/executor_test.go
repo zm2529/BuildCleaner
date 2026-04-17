@@ -5,9 +5,9 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/zm/codeclean/internal/cleaners"
-	"github.com/zm/codeclean/internal/planner"
-	"github.com/zm/codeclean/internal/project"
+	"github.com/zm/buildcleaner/internal/cleaners"
+	"github.com/zm/buildcleaner/internal/planner"
+	"github.com/zm/buildcleaner/internal/project"
 )
 
 func TestExecuteDeletesCandidatesAndReportsReclaimedBytes(t *testing.T) {

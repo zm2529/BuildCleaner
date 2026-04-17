@@ -4,9 +4,9 @@ import (
 	"fmt"
 	"strings"
 
-	"github.com/zm/codeclean/internal/executor"
-	"github.com/zm/codeclean/internal/planner"
-	"github.com/zm/codeclean/internal/project"
+	"github.com/zm/buildcleaner/internal/executor"
+	"github.com/zm/buildcleaner/internal/planner"
+	"github.com/zm/buildcleaner/internal/project"
 )
 
 func FormatPlan(plan planner.Plan) string {

@@ -13,10 +13,10 @@ import (
 	"strings"
 	"syscall"
 
-	"github.com/zm/codeclean/internal/config"
-	"github.com/zm/codeclean/internal/planner"
-	"github.com/zm/codeclean/internal/project"
-	"github.com/zm/codeclean/internal/report"
+	"github.com/zm/buildcleaner/internal/config"
+	"github.com/zm/buildcleaner/internal/planner"
+	"github.com/zm/buildcleaner/internal/project"
+	"github.com/zm/buildcleaner/internal/report"
 )
 
 type Selector struct {
@@ -96,7 +96,7 @@ func (v ResultView) Render(width, height int) string {
 	}
 	var b bytes.Buffer
 	b.WriteString(clearScreen())
-	b.WriteString(themeHeader(fitLine("CodeClean — Cleanup complete", width)) + "\n")
+	b.WriteString(themeHeader(fitLine("BuildCleaner — Cleanup complete", width)) + "\n")
 	b.WriteString(themeDivider(strings.Repeat("─", width)) + "\n")
 	b.WriteString(themeAccent(fitLine(fmt.Sprintf("Scanned: %d  Selected: %d  Cleaned: %d", v.snapshot.Scanned, v.snapshot.Selected, v.snapshot.Cleaned), width)) + "\n")
 	b.WriteString(themeAccent(fitLine(fmt.Sprintf("Paths deleted: %d", v.snapshot.PathsDeleted), width)) + "\n")
@@ -124,7 +124,7 @@ func (v ProgressView) Render(width, height int) string {
 	}
 	var b bytes.Buffer
 	b.WriteString(clearScreen())
-	b.WriteString(themeHeader(fitLine("CodeClean — Cleaning repositories", width)) + "\n")
+	b.WriteString(themeHeader(fitLine("BuildCleaner — Cleaning repositories", width)) + "\n")
 	b.WriteString(themeDivider(strings.Repeat("─", width)) + "\n")
 	b.WriteString(themeAccent(fitLine(fmt.Sprintf("Scanned: %d  Selected: %d", v.snapshot.Scanned, v.snapshot.Selected), width)) + "\n")
 	b.WriteString(themeAccent(fitLine(fmt.Sprintf("Project: %d/%d  Step: %d/%d", v.snapshot.ProjectIndex, v.snapshot.ProjectCount, v.snapshot.StepIndex, v.snapshot.StepCount), width)) + "\n")
@@ -485,7 +485,7 @@ func (m selectorModel) renderWithSize(width, height int) string {
 
 	var b bytes.Buffer
 	b.WriteString(clearScreen())
-	b.WriteString(themeHeader(fitLine("CodeClean — Interactive selection", width)) + "\n")
+	b.WriteString(themeHeader(fitLine("BuildCleaner — Interactive selection", width)) + "\n")
 	b.WriteString(themeMeta(fitLine(modeDescription(m.mode)+" | Sort: "+sortModeLabel(m.sortMode)+" | Selected: "+report.HumanSize(selectedBytes(m.repos, m.selected, m.plans)), width)) + "\n")
 	b.WriteString(themeAccent(fitLine("Keys: ↑/↓ or j/k move • space toggle • a all • m mode • s sort • o open • p preview • Enter/c continue", width)) + "\n")
 	b.WriteString(themeDivider(strings.Repeat("─", width)) + "\n")
@@ -511,7 +511,7 @@ func (m selectorModel) renderConfirm(width, height int) string {
 	}
 	var b bytes.Buffer
 	b.WriteString(clearScreen())
-	b.WriteString(themeHeader(fitLine("CodeClean — Confirm cleanup", width)) + "\n")
+	b.WriteString(themeHeader(fitLine("BuildCleaner — Confirm cleanup", width)) + "\n")
 	b.WriteString(themeDivider(strings.Repeat("─", width)) + "\n")
 	selectedCount := 0
 	totalBytes := int64(0)

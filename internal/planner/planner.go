@@ -6,8 +6,8 @@ import (
 	"path/filepath"
 	"sort"
 
-	"github.com/zm/codeclean/internal/cleaners"
-	"github.com/zm/codeclean/internal/project"
+	"github.com/zm/buildcleaner/internal/cleaners"
+	"github.com/zm/buildcleaner/internal/project"
 )
 
 type ProjectPlan struct {

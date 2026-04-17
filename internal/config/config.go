@@ -8,7 +8,7 @@ import (
 	"path/filepath"
 	"slices"
 
-	"github.com/zm/codeclean/internal/project"
+	"github.com/zm/buildcleaner/internal/project"
 )
 
 type Mode string
@@ -86,7 +86,7 @@ func Save(path string, cfg Config) error {
 }
 
 func ConfigDir(home string) string {
-	return filepath.Join(home, ".codeclean")
+	return filepath.Join(home, ".buildcleaner")
 }
 
 func ConfigPath(home string) string {

@@ -7,8 +7,8 @@ import (
 	"slices"
 	"strings"
 
-	"github.com/zm/codeclean/internal/config"
-	"github.com/zm/codeclean/internal/project"
+	"github.com/zm/buildcleaner/internal/config"
+	"github.com/zm/buildcleaner/internal/project"
 )
 
 type ProgressFunc func(path string)
