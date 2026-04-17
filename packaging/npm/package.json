@@ -1,0 +1,20 @@
+{
+  "name": "buildcleaner",
+  "version": "0.1.0",
+  "description": "Thin npm wrapper for the native BuildCleaner binary",
+  "license": "MIT",
+  "bin": {
+    "buildcleaner": "bin/buildcleaner.js"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "README.md"
+  ],
+  "scripts": {
+    "postinstall": "node lib/install.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
