@@ -1,1 +1,13 @@
+# Local runtime state
 .omx/
+
+# macOS metadata
+.DS_Store
+
+# Python test/cache output
+.pytest_cache/
+__pycache__/
+*.py[cod]
+
+# Generated release artifacts
+dist/
